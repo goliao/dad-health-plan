@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Dad's Health Plan · 爸爸的健康计划">
+<title>Dad's Health Plan · 爸爸的健康计划</title>
+<style>
+:root{
+  --bg:#FAF9F6; --card:#FFFFFF; --ink:#1F2421; --muted:#4B5563; --line:#E4E1D9;
+  --green:#1F6B4A; --green-soft:#E6F2EB; --amber:#8A4B08; --amber-bg:#FFF6E0; --amber-line:#E9B949;
+  --red-soft:#FBE9E3; --red:#A23A1E; --teal:#0F5C6E; --teal-soft:#E3F0F3;
+  --fs:1;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:calc(18px * var(--fs));line-height:1.7;
+}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
+.topbar .inner{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:1.05em;color:var(--green)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:2px solid var(--green);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{appearance:none;border:0;background:transparent;color:var(--green);font:inherit;font-weight:600;font-size:.92em;padding:8px 14px;min-height:44px;cursor:pointer;border-right:2px solid var(--green)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--green);color:#fff}
+.fsz{display:inline-flex;gap:6px}
+.fsz button{font:inherit;font-weight:700;min-width:48px;min-height:44px;border:2px solid #9CA3AF;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+main{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header.hero{padding:8px 4px 4px}
+h1{font-size:1.85em;line-height:1.3;margin:6px 0 6px;color:var(--green)}
+.meta{color:var(--muted);font-size:.95em;margin:0 0 14px}
+h2{font-size:1.4em;line-height:1.35;margin:0 0 6px;color:var(--ink)}
+h3{font-size:1.12em;margin:0 0 4px;line-height:1.4}
+section{margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card + .card{margin-top:12px}
+.cap{color:var(--muted);margin:0 0 14px}
+p{margin:0 0 10px}
+.en,.zh{display:block}
+body[data-lang="en"] .zh{display:none}
+body[data-lang="zh"] .en{display:none}
+body[data-lang="both"] .zh{color:#2B3A33}
+body[data-lang="both"] .en + .zh{margin-top:2px}
+.inline .zh::before{content:"";}
+.bi-inline{display:inline}
+body[data-lang="both"] .bi-inline .zh::before{content:" · "}
+
+/* lab highlight cards */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.metric{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--amber-line);border-radius:16px;padding:14px}
+.metric .val{font-size:2em;font-weight:800;line-height:1.1;color:var(--amber)}
+.metric .lbl{font-weight:700;margin-top:4px}
+.metric .ref{color:var(--muted);font-size:.9em}
+.pill{display:inline-block;font-weight:700;font-size:.82em;padding:2px 10px;border-radius:999px;margin-top:6px;white-space:nowrap}
+.pill.warn{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.pill.ok{background:var(--green-soft);color:var(--green);border:1px solid #9CCBB2}
+
+/* safety callout */
+.callout{background:var(--amber-bg);border:2px solid var(--amber-line);border-radius:16px;padding:16px 18px;margin-top:20px}
+.callout h2{color:var(--amber)}
+.callout ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:s}
+.callout li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-top:1px solid #F0D9A6}
+.callout li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--amber);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9em}
+.callout li strong{display:block}
+
+/* lab table */
+.labs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.lab{display:grid;grid-template-columns:1.6fr .8fr .9fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--amber-line);border-radius:12px;padding:10px 12px}
+.lab.ok{border-left-color:#5BA882}
+.lab .name{font-weight:600}
+.lab .res{font-weight:800;font-size:1.1em}
+.lab .ref{color:var(--muted);font-size:.9em}
+.lab .ref .lbl{display:block;font-size:.78em;text-transform:uppercase;letter-spacing:.03em}
+.good{background:var(--green-soft);border:1px solid #9CCBB2;border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.good strong{color:var(--green)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rule{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.rule .num{width:44px;height:44px;border-radius:12px;background:var(--green);color:#fff;font-weight:800;font-size:1.3em;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.rule h3{color:var(--green)}
+
+/* place tabs */
+.tabs{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
+.tabs button{flex:1 1 200px;font:inherit;font-weight:700;min-height:52px;border:2px solid var(--teal);border-radius:14px;background:#fff;color:var(--teal);cursor:pointer;padding:8px 14px}
+.tabs button[aria-selected="true"]{background:var(--teal);color:#fff}
+.meals{display:none}
+.meals.active{display:block}
+.meal{display:grid;grid-template-columns:150px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.meal .tag{font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:10px;padding:6px 10px;align-self:start;text-align:center}
+.meal .title{font-weight:700}
+.meal .detail{color:var(--muted);margin-top:4px}
+
+/* schedule */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
+.day{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 8px;font-size:.9em;line-height:1.5}
+.day .d{font-weight:800;color:var(--green);font-size:1.05em;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+.day .x{color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.rule-banner{background:var(--teal-soft);border:1px solid #A9CFD8;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.rule-banner strong{color:var(--teal)}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.move{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.move .reps{display:inline-block;font-weight:800;color:#fff;background:var(--teal);border-radius:8px;padding:2px 10px;margin-bottom:6px}
+
+/* tcm */
+.tcm .row{display:grid;grid-template-columns:140px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.tcm .row:first-of-type{border-top:0}
+.steps3{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.steps3 span{background:#fff;border:2px solid var(--green);color:var(--green);font-weight:700;border-radius:999px;padding:4px 12px}
+
+ul.goals{margin:6px 0 0;padding-left:24px}
+ul.goals li{margin-bottom:10px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9em}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+nav.toc a{color:var(--green);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88em;font-weight:600}
+
+@media (max-width:720px){
+  .metrics{grid-template-columns:1fr}
+  .rules,.moves{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr}
+  .day{display:grid;grid-template-columns:70px 1fr;gap:8px;font-size:1em}
+  .day .d{border-bottom:0;border-right:1px solid var(--line);margin:0;padding:0 6px 0 0}
+  .day .x{grid-column:2}
+  .meal,.tcm .row{grid-template-columns:1fr}
+  .meal .tag{text-align:left;display:inline-block;justify-self:start}
+  .lab{grid-template-columns:1fr auto;row-gap:4px}
+  .lab .ref{font-size:.88em}
+  .topbar .inner{justify-content:center}
+}
+@media print{.topbar{position:static}nav.toc{display:none}}
+</style>
+</head>
+<body data-lang="both">
+
+<div class="topbar">
+  <div class="inner">
+    <div class="brand"><span class="bi-inline"><span class="en">Dad's Health Plan</span><span class="zh">爸爸的健康计划</span></span></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language / 语言">
+        <button type="button" data-set-lang="both" aria-pressed="true">中英 Bilingual</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
+      <div class="fsz" aria-label="Font size">
+        <button type="button" id="fsDown" aria-label="Smaller text / 缩小字体">A−</button>
+        <button type="button" id="fsUp" aria-label="Larger text / 放大字体">A+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+<header class="hero">
+  <h1><span class="en">Dad's Health Plan</span><span class="zh">爸爸的健康与饮食运动计划</span></h1>
+  <p class="meta"><span class="en">Born 1961 · Dec 8, 2026 Labs · For Chongqing &amp; Hawaii / California</span><span class="zh">1961年生 · 2026年12月8日化验单 · 适用于重庆及夏威夷 / 加州</span></p>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="val">6.8%</div>
+      <div class="lbl"><span class="en">Hemoglobin A1c</span><span class="zh">糖化血红蛋白</span></div>
+      <div class="ref"><span class="en">Diabetes threshold ≥6.5%</span><span class="zh">糖尿病标准 ≥6.5%</span></div>
+      <span class="pill warn"><span class="bi-inline"><span class="en">High</span><span class="zh">偏高</span></span></span>
+    </div>
+    <div class="metric">
+      <div class="val">137 <small style="font-size:.5em;font-weight:600">mg/dL</small></div>
+      <div class="lbl"><span class="en">Glucose</span><span class="zh">血糖</span></div>
+      <div class="ref"><span class="en">Normal 70–99</span><span class="zh">正常 70–99</span></div>
+      <span class="pill warn"><span class="bi-inline"><span class="en">High</span><span class="zh">偏高</span></span></span>
+    </div>
+    <div class="metric">
+      <div class="val">160 <small style="font-size:.5em;font-weight:600">mg/dL</small></div>
+      <div class="lbl"><span class="en">Triglycerides</span><span class="zh">甘油三酯</span></div>
+      <div class="ref"><span class="en">Normal &lt;150</span><span class="zh">正常 &lt;150</span></div>
+      <span class="pill warn"><span class="bi-inline"><span class="en">High</span><span class="zh">偏高</span></span></span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#safety"><span class="bi-inline"><span class="en">Safety first</span><span class="zh">先看安全</span></span></a>
+    <a href="#labs"><span class="bi-inline"><span class="en">Labs</span><span class="zh">化验单</span></span></a>
+    <a href="#rules"><span class="bi-inline"><span class="en">4 eating rules</span><span class="zh">吃饭四原则</span></span></a>
+    <a href="#meals"><span class="bi-inline"><span class="en">Meals by place</span><span class="zh">分地区饮食</span></span></a>
+    <a href="#move"><span class="bi-inline"><span class="en">Movement</span><span class="zh">运动</span></span></a>
+    <a href="#tcm"><span class="bi-inline"><span class="en">Chinese medicine</span><span class="zh">中药泡脚</span></span></a>
+    <a href="#goals"><span class="bi-inline"><span class="en">3-month goals</span><span class="zh">三月目标</span></span></a>
+  </nav>
+</header>
+
+<div class="callout" id="safety">
+  <h2><span class="en">⚠️ Read first: doctor follow-up &amp; Chinese medicine safety</span><span class="zh">⚠️ 先看这三条：复诊与中药安全</span></h2>
+  <ol>
+    <li>
+      <strong><span class="en">See the doctor about A1c 6.8%</span><span class="zh">糖化血红蛋白 6.8%，尽快复诊</span></strong>
+      <span class="en">An A1c of 6.8% crosses the type 2 diabetes threshold (≥6.5%). Review these labs with the doctor soon to confirm the plan, check the full liver panel (including ALT), and ask whether a mild medication like metformin makes sense alongside diet and walking.</span>
+      <span class="zh">糖化血红蛋白 6.8% 已达 2 型糖尿病标准（≥6.5%）。请尽快带化验单给医生评估，复查完整肝功能（含谷丙转氨酶 ALT），并讨论是否需要在饮食散步之外配合小剂量药物（如二甲双胍）。</span>
+    </li>
+    <li>
+      <strong><span class="en">Oral Chinese medicine &amp; fatty liver</span><span class="zh">口服中药与脂肪肝</span></strong>
+      <span class="en">The liver processes every oral herb. Avoid unregulated sugar-lowering folk pills or liver-stressing herbs (such as He Shou Wu / 何首乌). Only take oral formulas from a licensed TCM doctor who knows about the fatty liver and A1c 6.8%, and share the ingredient list with the Western doctor.</span>
+      <span class="zh">口服中药都要经过肝脏代谢。切忌服用成分不明的“降糖偏方/中成药”或易伤肝药材（如何首乌）。若服中药，务必找正规中医师开方，并明确告知有脂肪肝和糖化 6.8%，同时把药单给西医核对。</span>
+    </li>
+    <li>
+      <strong><span class="en">Herbal baths &amp; foot soaks: keep enjoying them!</span><span class="zh">中药泡脚 / 泡浴：很好的习惯，继续保持！</span></strong>
+      <span class="en">Always test the water with a hand or thermometer first (warm 38–40°C / 100–104°F, never scalding), because higher blood sugar can gradually dull foot sensation. Dry well between the toes afterward.</span>
+      <span class="zh">高血糖时间长了可能让脚部对烫感变迟钝，泡前务必用手或温度计测水温（保持 38–40°C 温热即可，切忌过烫），泡完擦干脚趾缝。</span>
+    </li>
+  </ol>
+</div>
+
+<section id="labs">
+  <h2><span class="en">What the Dec 8, 2026 labs show</span><span class="zh">2026年12月8日化验单解读</span></h2>
+  <div class="good">
+    <strong><span class="bi-inline"><span class="en">Good news</span><span class="zh">好消息</span></span></strong>
+    <span class="en">The kidneys (eGFR 98, creatinine 0.8) and AST liver enzyme (27) look normal, and A1c (6.8%) and triglycerides (160) are only mildly above target. Together with low HDL (39) and fatty liver, this is classic insulin resistance — the exact pattern that responds strongly to small daily eating and walking habits.</span>
+    <span class="zh">肾功能（eGFR 98、肌酐 0.8）和谷草转氨酶 AST（27）都在正常范围，糖化血红蛋白（6.8%）和甘油三酯（160）只是轻度超标。结合高密度脂蛋白偏低（39）和脂肪肝，这是典型的胰岛素抵抗表现——不需要极端节食，靠每天顺手的小习惯就能明显改善。</span>
+  </div>
+  <div class="labs">
+    <div class="lab"><div class="name"><span class="en">Hemoglobin A1c</span><span class="zh">糖化血红蛋白</span></div><div class="res">6.8%</div><div class="ref"><span class="lbl"><span class="bi-inline"><span class="en">Normal</span><span class="zh">参考</span></span></span>&lt;5.7%</div><span class="pill warn"><span class="bi-inline"><span class="en">High (avg ≈148)</span><span class="zh">偏高（均值约148）</span></span></span></div>
+    <div class="lab"><div class="name"><span class="en">Glucose</span><span class="zh">血糖</span></div><div class="res">137 mg/dL</div><div class="ref"><span class="lbl"><span class="bi-inline"><span class="en">Normal</span><span class="zh">参考</span></span></span>70–99</div><span class="pill warn"><span class="bi-inline"><span class="en">High</span><span class="zh">偏高</span></span></span></div>
+    <div class="lab"><div class="name"><span class="en">Triglycerides</span><span class="zh">甘油三酯</span></div><div class="res">160 mg/dL</div><div class="ref"><span class="lbl"><span class="bi-inline"><span class="en">Normal</span><span class="zh">参考</span></span></span>&lt;150</div><span class="pill warn"><span class="bi-inline"><span class="en">High</span><span class="zh">偏高</span></span></span></div>
+    <div class="lab"><div class="name"><span class="en">HDL (“good”) cholesterol</span><span class="zh">高密度脂蛋白（好胆固醇）</span></div><div class="res">39 mg/dL</div><div class="ref"><span class="lbl"><span class="bi-inline"><span class="en">Target</span><span class="zh">参考</span></span></span>≥40</div><span class="pill warn"><span class="bi-inline"><span class="en">Low</span><span class="zh">偏低</span></span></span></div>
+    <div class="lab"><div class="name"><span class="en">LDL (“bad”) cholesterol</span><span class="zh">低密度脂蛋白（坏胆固醇）</span></div><div class="res">104 mg/dL</div><div class="ref"><span class="lbl"><span class="bi-inline"><span class="en">Target</span><span class="zh">参考</span></span></span>&lt;100</div><span class="pill warn"><span class="bi-inline"><span class="en">Borderline high</span><span class="zh">略高</span></span></span></div>
+    <div class="lab"><div class="name"><span class="en">Non-HDL cholesterol</span><span class="zh">非高密度脂蛋白</span></div><div class="res">132 mg/dL</div><div class="ref"><span class="lbl"><span class="bi-inline"><span class="en">Target</span><span class="zh">参考</span></span></span>&lt;130</div><span class="pill warn"><span class="bi-inline"><span class="en">Borderline high</span><span class="zh">略高</span></span></span></div>
+    <div class="lab ok"><div class="name"><span class="en">Total cholesterol</span><span class="zh">总胆固醇</span></div><div class="res">171 mg/dL</div><div class="ref"><span class="lbl"><span class="bi-inline"><span class="en">Normal</span><span class="zh">参考</span></span></span>&lt;200</div><span class="pill ok"><span class="bi-inline"><span class="en">Normal</span><span class="zh">正常</span></span></span></div>
+    <div class="lab ok"><div class="name"><span class="en">Kidney (eGFR / creatinine)</span><span class="zh">肾功能（eGFR / 肌酐）</span></div><div class="res">98 / 0.8</div><div class="ref"><span class="lbl"><span class="bi-inline"><span class="en">Normal</span><span class="zh">参考</span></span></span>≥90 / 0.6–1.4</div><span class="pill ok"><span class="bi-inline"><span class="en">Normal</span><span class="zh">正常</span></span></span></div>
+    <div class="lab ok"><div class="name"><span class="en">Liver AST (SGOT)</span><span class="zh">肝酶 AST</span></div><div class="res">27 U/L</div><div class="ref"><span class="lbl"><span class="bi-inline"><span class="en">Normal</span><span class="zh">参考</span></span></span>13–39</div><span class="pill ok"><span class="bi-inline"><span class="en">Normal</span><span class="zh">正常</span></span></span></div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2><span class="en">Eating without willpower: 4 easy rules</span><span class="zh">不靠毅力：吃饭四条省心原则</span></h2>
+  <p class="cap"><span class="en">No need to ban Chongqing flavor. The goal is cutting excess oil and fast carbs while keeping food enjoyable.</span><span class="zh">不戒麻辣鲜香，也不搞水煮鸡胸肉。核心是顺手滤掉多余油脂和精米白面。</span></p>
+  <div class="rules">
+    <div class="rule">
+      <div class="num">1</div>
+      <h3><span class="en">Change the order, not the whole menu: veggies → protein → rice last</span><span class="zh">换吃饭顺序，不硬换菜单：先吃菜 → 再吃肉蛋豆 → 最后吃米面</span></h3>
+      <span class="en">Eating fiber and protein first slows down sugar absorption by 30–40%, even with the exact same meal.</span>
+      <span class="zh">同样一桌菜，先吃青菜和鱼肉蛋豆腐，最后再扒米饭或吃面，餐后血糖峰值就能低三到四成，完全不费意志力。</span>
+    </div>
+    <div class="rule">
+      <div class="num">2</div>
+      <h3><span class="en">Keep the spice and aroma, drain the floating oil</span><span class="zh">保住麻辣鲜香，滤掉多余浮油（少油）</span></h3>
+      <span class="en">Chili, Sichuan peppercorn, garlic, ginger, and vinegar do not raise blood sugar or liver fat — heavy cooking oil does. Ask for less oil (少油), keep a small bowl of hot tea or clear broth to rinse oily dishes (过一下水), and swap the sesame oil dip for vinegar + garlic + chili (干碟).</span>
+      <span class="zh">辣椒、花椒、蒜、姜、醋都不升糖也不伤肝，真正加重脂肪肝的是厚重浮油。点菜说“少油”，重油菜夹起来在清汤或热茶里过一下水再吃，火锅油碟换成醋 + 蒜泥 + 小米辣 + 干碟。</span>
+    </div>
+    <div class="rule">
+      <div class="num">3</div>
+      <h3><span class="en">Shrink white rice &amp; noodles gently, never go hungry</span><span class="zh">精制主食减半或掺杂粮，绝不挨饿</span></h3>
+      <span class="en">Fill up on fish, tofu, eggs, lean meat, and vegetables so he feels satisfied. Cook half white rice + half brown rice, oats, quinoa, or millet (杂粮饭), or swap half a bowl of rice for corn, sweet potato, or yam.</span>
+      <span class="zh">靠鱼、虾、豆腐、鸡蛋、瘦肉和青菜吃饱，主食自然就吃得少。米饭掺一半糙米/燕麦/藜麦/小米做杂粮饭，或用玉米、红薯、山药替代一半白米饭。</span>
+    </div>
+    <div class="rule">
+      <div class="num">4</div>
+      <h3><span class="en">Cut liquid sugar &amp; finish dinner 2–3 hours before bed</span><span class="zh">戒掉甜饮料，晚饭早一点、七八分饱</span></h3>
+      <span class="en">No sugary drinks, sweet milk tea, or fruit juice — switch to green, oolong, Pu-erh, or Tartary buckwheat tea (苦荞茶). Skip late-night oily snacks (烧烤 / 夜宵) so the liver can burn fat overnight.</span>
+      <span class="zh">不喝含糖饮料、奶茶和果汁，改喝绿茶、乌龙、普洱或苦荞茶。睡前 2–3 小时不吃夜宵和烧烤，给肝脏留出夜间清脂的时间。</span>
+    </div>
+  </div>
+</section>
+
+<section id="meals">
+  <h2><span class="en">What to eat: Chongqing vs. Hawaii &amp; California</span><span class="zh">分地区实操：重庆 vs. 夏威夷 / 加州</span></h2>
+  <p class="cap"><span class="en">Tap a place to see concrete meal and dining-out swaps.</span><span class="zh">点选所在地，查看具体的吃饭和外出就餐替换建议。</span></p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-place="cq" aria-selected="true"><span class="bi-inline"><span class="en">Chongqing</span><span class="zh">重庆</span></span></button>
+    <button type="button" role="tab" data-place="us" aria-selected="false"><span class="bi-inline"><span class="en">Hawaii &amp; California</span><span class="zh">夏威夷 / 加州</span></span></button>
+  </div>
+
+  <div class="meals active" id="meals-cq" role="tabpanel">
+    <div class="meal"><div class="tag"><span class="en">Breakfast</span><span class="zh">早餐</span></div><div>
+      <div class="title"><span class="en">Unsweetened soy milk + 1–2 boiled eggs + half corn or a small plain steamed bun</span><span class="zh">无糖豆浆 + 1–2 个水煮蛋 + 半根玉米或小馒头</span></div>
+      <div class="detail"><span class="en">Swap out youtiao (fried dough), white congee (spikes blood sugar fast), and big oily bowls of noodles.</span><span class="zh">尽量避开油条、白米稀饭（升糖很快）和大碗重油小面。</span></div></div></div>
+    <div class="meal"><div class="tag"><span class="en">Xiaomian</span><span class="zh">重庆小面</span></div><div>
+      <div class="title"><span class="en">Occasional treat: order 1 liang (half portion) of noodles, extra greens, add an egg, less oil, skip the broth</span><span class="zh">偶尔解馋：二两改一两、多加青菜、加个卤蛋或煎蛋、少油、不喝油汤</span></div>
+      <div class="detail"><span class="en">Eat the greens and egg first, then the noodles. You still get the flavor with half the spike.</span><span class="zh">先吃青菜和鸡蛋，最后吃面；味道在，血糖和油脂少一半。</span></div></div></div>
+    <div class="meal"><div class="tag"><span class="en">Home dishes</span><span class="zh">家常菜</span></div><div>
+      <div class="title"><span class="en">Steamed fish, blanched greens with garlic, cold wood ear / cucumber, mushroom tofu soup, lean stir-fry</span><span class="zh">清蒸鲈鱼 / 鲫鱼、白灼菜心、凉拌黄瓜 / 木耳、菌菇豆腐汤、少油小炒瘦肉</span></div>
+      <div class="detail"><span class="en">Use chili, Sichuan peppercorn, garlic, ginger, and vinegar freely for flavor; measure cooking oil with a spoon instead of pouring from the bottle.</span><span class="zh">辣椒、花椒、蒜泥、姜、醋放心用；炒菜倒油改用勺子量，别直接拿油桶倒。</span></div></div></div>
+    <div class="meal"><div class="tag"><span class="en">Hotpot</span><span class="zh">吃火锅</span></div><div>
+      <div class="title"><span class="en">Split pot (yuanyang 鸳鸯锅): greens &amp; tofu in clear broth; lean beef, fish, or tripe in the spicy side</span><span class="zh">点鸳鸯锅：青菜豆腐放清汤（红油最吸油），瘦牛肉、鱼片、毛肚可涮红汤</span></div>
+      <div class="detail"><span class="en">Dip in vinegar + garlic + cilantro + dry chili instead of a full bowl of sesame oil. Skip fried pork (surou) and sweet bingfen / brown sugar ciba.</span><span class="zh">蘸料用醋 + 蒜泥 + 香菜 + 干碟代替整碗香油碟；少吃酥肉，不吃冰粉和红糖糍粑。</span></div></div></div>
+    <div class="meal"><div class="tag"><span class="en">Staples &amp; tea</span><span class="zh">主食与茶饮</span></div><div>
+      <div class="title"><span class="en">Half-and-half mixed grain rice + green, oolong, Pu-erh, or Tartary buckwheat tea</span><span class="zh">杂粮饭（一半白米 + 一半糙米 / 燕麦 / 藜麦 / 小米）+ 绿茶、乌龙、普洱或苦荞茶</span></div>
+      <div class="detail"><span class="en">Tea cuts greasiness naturally after Chongqing meals and replaces sugary drinks or juice.</span><span class="zh">饭后喝淡茶解腻又控糖，完全替代甜饮料和果汁。</span></div></div></div>
+  </div>
+
+  <div class="meals" id="meals-us" role="tabpanel">
+    <div class="meal"><div class="tag"><span class="en">Breakfast</span><span class="zh">早餐</span></div><div>
+      <div class="title"><span class="en">2 eggs + sautéed greens or avocado + small bowl of plain oats or 1 slice whole-grain toast</span><span class="zh">2 个鸡蛋 + 少油炒青菜或牛油果 + 小碗原味燕麦或 1 片全麦吐司</span></div>
+      <div class="detail"><span class="en">Unsweetened soy milk and tofu from 99 Ranch, H-Mart, or local Asian markets also make an easy Chinese breakfast.</span><span class="zh">在大华 99 或韩国超市买无糖豆浆和豆腐，也能轻松吃上熟悉的中式早餐。</span></div></div></div>
+    <div class="meal"><div class="tag"><span class="en">Hawaii eats</span><span class="zh">夏威夷常见餐</span></div><div>
+      <div class="title"><span class="en">Poke bowl with half rice + half salad greens, sashimi, grilled mahi-mahi or ahi, steamed veggies</span><span class="zh">夏威夷生鱼饭（Poke）选一半米饭 + 一半沙拉菜，或选刺身、烤鱼、清蒸蔬菜</span></div>
+      <div class="detail"><span class="en">Go easy on loco moco, mac salad, sweet teriyaki glaze, and tropical juices. Eat small portions of whole papaya or berries instead.</span><span class="zh">少吃浇汁肉饼饭（Loco Moco）、通心粉沙拉、甜照烧酱和果汁；水果吃少量木瓜或莓果。</span></div></div></div>
+    <div class="meal"><div class="tag"><span class="en">Chinese dining</span><span class="zh">加州 / 夏威夷中餐馆</span></div><div>
+      <div class="title"><span class="en">Steamed fish, garlic pea shoots (ask for less oil), braised tofu, roast duck/chicken without skin, clear soup</span><span class="zh">清蒸鱼、少油蒜蓉豆苗、家常豆腐、去皮烧鸭或白切鸡、清汤</span></div>
+      <div class="detail"><span class="en">Skip sweet-and-sour or orange chicken, fried rice, and heavy fried appetizers. At dim sum, pick shrimp dumplings (har gow), siu mai, and steamed greens over fried turnip cake or egg tarts.</span><span class="zh">避开咕咾肉 / 左宗棠鸡、炒饭和油炸点心；早茶优先虾饺、烧卖、白灼青菜，少吃煎萝卜糕、春卷和蛋挞。</span></div></div></div>
+    <div class="meal"><div class="tag"><span class="en">Supermarket staples</span><span class="zh">超市顺手备货</span></div><div>
+      <div class="title"><span class="en">Air-fryer fish or chicken thighs (skin off), rotisserie chicken (remove skin), bagged salad + sesame-vinegar dressing, unsalted nuts</span><span class="zh">空气炸锅烤鱼或去皮鸡腿、超市烤鸡去皮吃、即食沙拉配油醋汁、原味坚果</span></div>
+      <div class="detail"><span class="en">Keep a small handful of unsalted walnuts or almonds handy if hungry between meals instead of biscuits or pastries.</span><span class="zh">两餐之间饿了吃一小把原味核桃或杏仁，代替饼干和糕点。</span></div></div></div>
+  </div>
+</section>
+
+<section id="move">
+  <h2><span class="en">No-gym weekly movement plan</span><span class="zh">不进健身房：饭后散步周计划</span></h2>
+  <p class="cap"><span class="en">Built around short post-meal walks — the easiest, highest-return habit for blood sugar and fatty liver.</span><span class="zh">以“饭后散步”为核心：不用跑步、不去健身房，却是对降餐后血糖和消脂肪肝最有效的办法。</span></p>
+  <div class="rule-banner">
+    <strong><span class="bi-inline"><span class="en">🚶 The 10–15 minute walk rule</span><span class="zh">🚶 饭后散步 10–15 分钟</span></span></strong>
+    <span class="en">Timing beats intensity: walking gently for 10–15 minutes within 15–30 minutes after lunch and dinner pulls glucose straight into leg muscles. Make it enjoyable — listen to Chinese news, history audiobooks, or call family while strolling. If it is raining or too hilly in Chongqing, pace slowly indoors for 10 minutes while watching TV.</span>
+    <span class="zh">时间点比强度更重要：午饭和晚饭后 15–30 分钟内，慢走 10–15 分钟，就能把刚升起来的血糖直接消耗掉。散步时听新闻、听评书/有声书或和家人通话，走着走着就够时间了。重庆下雨或坡陡时，在家里边看电视边原地慢走 10 分钟也算数。</span>
+  </div>
+  <div class="week">
+    <div class="day"><div class="d"><span class="en">Mon</span><span class="zh">周一</span></div><div><span class="en">10–15 min after lunch &amp; dinner</span><span class="zh">午饭后、晚饭后各走 10–15 分钟</span></div><div class="x"><span class="en">5-min home leg/wall moves</span><span class="zh">在家 5 分钟椅子起立 + 推墙</span></div></div>
+    <div class="day"><div class="d"><span class="en">Tue</span><span class="zh">周二</span></div><div><span class="en">10–15 min after dinner</span><span class="zh">晚饭后走 10–15 分钟</span></div><div class="x"><span class="en">Optional Baduanjin (八段锦)</span><span class="zh">可选：早上练一遍八段锦</span></div></div>
+    <div class="day"><div class="d"><span class="en">Wed</span><span class="zh">周三</span></div><div><span class="en">10–15 min after lunch &amp; dinner</span><span class="zh">午饭后、晚饭后各走 10–15 分钟</span></div><div class="x"><span class="en">Rest / stroll to buy groceries</span><span class="zh">休息，或顺路散步买菜</span></div></div>
+    <div class="day"><div class="d"><span class="en">Thu</span><span class="zh">周四</span></div><div><span class="en">10–15 min after lunch &amp; dinner</span><span class="zh">午饭后、晚饭后各走 10–15 分钟</span></div><div class="x"><span class="en">5-min home leg/wall moves</span><span class="zh">在家 5 分钟椅子起立 + 推墙</span></div></div>
+    <div class="day"><div class="d"><span class="en">Fri</span><span class="zh">周五</span></div><div><span class="en">10–15 min after dinner</span><span class="zh">晚饭后走 10–15 分钟</span></div><div class="x"><span class="en">Optional Baduanjin or Tai Chi</span><span class="zh">可选：八段锦或太极 10 分钟</span></div></div>
+    <div class="day"><div class="d"><span class="en">Sat</span><span class="zh">周六</span></div><div><span class="en">20–30 min relaxed scenic walk</span><span class="zh">公园 / 江边 / 海边轻松走 20–30 分钟</span></div><div class="x"><span class="en">Enjoy with family or audio</span><span class="zh">陪家人散步或听书</span></div></div>
+    <div class="day"><div class="d"><span class="en">Sun</span><span class="zh">周日</span></div><div><span class="en">10–15 min after biggest meal</span><span class="zh">吃得最丰盛那顿后走 10–15 分钟</span></div><div class="x"><span class="en">Rest &amp; warm herbal foot soak</span><span class="zh">放松休息 + 温水泡脚</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">5-minute home moves (while watching TV)</span><span class="zh">看电视顺手练：5 分钟护膝增肌动作</span></h2>
+  <p class="cap"><span class="en">Twice a week (Mon &amp; Thu). Leg muscle is the body's biggest glucose sponge — stop if any move causes sharp pain.</span><span class="zh">每周两次（周一、周四）。腿部肌肉是人体最大的“控糖海绵”，动作轻缓即可，关节刺痛立刻停。</span></p>
+  <div class="moves">
+    <div class="move"><span class="reps">2 × 10</span><h3><span class="en">Chair sit-to-stands</span><span class="zh">椅子起立（坐下再站起）</span></h3>
+      <span class="en">Use a sturdy dining chair; stand up smoothly and sit down slowly. Great for thigh strength and blood sugar.</span><span class="zh">坐稳餐椅，缓缓站起再慢慢坐下，锻炼大腿肌肉、不伤膝盖。</span></div>
+    <div class="move"><span class="reps">2 × 10</span><h3><span class="en">Wall push-ups</span><span class="zh">推墙俯卧撑</span></h3>
+      <span class="en">Stand an arm's length from a wall, lean in and push back gently. Keeps upper body active with zero joint strain.</span><span class="zh">距墙一臂远，双手扶墙轻推，活动肩背、没有关节负担。</span></div>
+    <div class="move"><span class="reps">2 × 15</span><h3><span class="en">Kitchen counter heel raises</span><span class="zh">扶台提踵（踮脚尖）</span></h3>
+      <span class="en">Hold the counter or chair back, lift heels slowly, lower slowly. Boosts calf circulation and lowers post-meal glucose.</span><span class="zh">扶着灶台或椅背，慢慢踮起脚尖再放下，促进小腿循环、帮助降糖。</span></div>
+    <div class="move"><span class="reps"><span class="bi-inline"><span class="en">10 min</span><span class="zh">10 分钟</span></span></span><h3><span class="en">Optional: Baduanjin or Tai Chi</span><span class="zh">可选：八段锦或太极</span></h3>
+      <span class="en">Feels like traditional wellness rather than exercise — gentle on joints, lowers stress, and helps blood sugar.</span><span class="zh">更像养生而不是“受罪运动”，动作柔和护关节，还能减压助眠。</span></div>
+  </div>
+</section>
+
+<section id="tcm" class="tcm">
+  <h2><span class="en">Pairing Chinese medicine with the routine</span><span class="zh">把中药和泡脚融入日常</span></h2>
+  <div class="card">
+    <div class="row">
+      <div><span class="pill ok"><span class="bi-inline"><span class="en">Keep · Safe habit</span><span class="zh">推荐保留 · 安全加分</span></span></span></div>
+      <div>
+        <h3><span class="en">Evening ritual</span><span class="zh">晚间黄金组合</span></h3>
+        <div class="steps3"><span><span class="bi-inline"><span class="en">Dinner</span><span class="zh">晚饭</span></span></span><span>→</span><span><span class="bi-inline"><span class="en">15-min walk</span><span class="zh">散步 15 分钟</span></span></span><span>→</span><span><span class="bi-inline"><span class="en">Warm herbal foot soak</span><span class="zh">温水中药泡脚</span></span></span></div>
+        <span class="en">Keep water at 38–40°C (100–104°F) for 15–20 minutes, test temperature with a hand first, and dry between toes. Turns walking into a relaxing routine he looks forward to.</span>
+        <span class="zh">水温控制 38–40°C，泡 15–20 分钟，泡前先用手试温，泡完擦干脚趾缝。把散步和泡脚绑在一起，更容易坚持。</span>
+      </div>
+    </div>
+    <div class="row">
+      <div><span class="pill ok"><span class="bi-inline"><span class="en">Keep · Helpful</span><span class="zh">推荐保留 · 有帮助</span></span></span></div>
+      <div>
+        <h3><span class="en">Unsweetened Chinese teas after meals</span><span class="zh">饭后无糖淡茶</span></h3>
+        <span class="en">Green tea, oolong, Pu-erh, or Tartary buckwheat tea (苦荞茶) help cut greasiness and fit Chongqing habits naturally.</span>
+        <span class="zh">绿茶、乌龙、普洱或苦荞茶，解腻又符合重庆日常习惯。</span>
+      </div>
+    </div>
+    <div class="row">
+      <div><span class="pill warn"><span class="bi-inline"><span class="en">Caution · Liver first</span><span class="zh">谨慎核对 · 护肝优先</span></span></span></div>
+      <div>
+        <h3><span class="en">Oral Chinese herbs &amp; patent medicines</span><span class="zh">口服汤药与中成药</span></h3>
+        <span class="en">With fatty liver, avoid self-prescribed herbs or miracle blood-sugar pills. Use only a licensed TCM physician who knows the labs, and share the list with the Western doctor.</span>
+        <span class="zh">有脂肪肝不要自行买“降糖偏方”或保健草药。只吃正规中医结合化验单开的方子，并告知西医。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goals">
+  <h2><span class="en">3-month check-in (around March 2027)</span><span class="zh">3 个月复查目标（约 2027 年 3 月）</span></h2>
+  <div class="card">
+    <ul class="goals">
+      <li><span class="en">Repeat Hemoglobin A1c (aiming to trend down toward &lt;6.5%), fasting glucose, lipid panel, and full liver panel including ALT.</span><span class="zh">复查糖化血红蛋白（目标往 6.5% 以下降）、空腹血糖、血脂全套，以及完整肝功能（含 ALT）。</span></li>
+      <li><span class="en">Bring these Dec 8 labs and the full list of current medicines and oral herbs to the doctor — either in Hawaii/California or in Chongqing.</span><span class="zh">复诊时带上这份 12 月 8 日化验单及正在吃的西药/中药清单（在美国或在重庆复诊都可以）。</span></li>
+      <li><span class="en">Track just two things at home: did I eat veggies/protein first today, and did I take at least one 10-minute walk after a meal? Progress beats perfection.</span><span class="zh">平时只盯两件事：今天有没有先吃菜肉？有没有至少饭后走一次 10 分钟？做到七成就算大成功，不追求完美。</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span class="en">Educational plan based on the Dec 8, 2026 labs. It is not medical advice — review with a physician before changing medications or oral herbs.</span>
+  <span class="zh">本计划基于 2026 年 12 月 8 日化验单，仅供参考，不构成医疗建议。调整药物或口服中药前请咨询医生。</span>
+</footer>
+</main>
+
+<script>
+(function(){
+  var body=document.body;
+  function setLang(l){
+    if(["both","zh","en"].indexOf(l)<0) l="both";
+    body.setAttribute("data-lang",l);
+    document.documentElement.lang = l==="en" ? "en" : "zh-Hans";
+    document.querySelectorAll("[data-set-lang]").forEach(function(b){b.setAttribute("aria-pressed", String(b.dataset.setLang===l));});
+    try{localStorage.setItem("dhp-lang",l);}catch(e){}
+  }
+  document.querySelectorAll("[data-set-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.setLang);});});
+
+  var sizes=[0.9,1,1.15,1.3,1.45], idx=1;
+  function applyFs(){document.documentElement.style.setProperty("--fs",sizes[idx]);try{localStorage.setItem("dhp-fs",String(idx));}catch(e){}}
+  document.getElementById("fsUp").addEventListener("click",function(){if(idx<sizes.length-1){idx++;applyFs();}});
+  document.getElementById("fsDown").addEventListener("click",function(){if(idx>0){idx--;applyFs();}});
+
+  function setPlace(p){
+    document.querySelectorAll("[data-place]").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.place===p));});
+    document.getElementById("meals-cq").classList.toggle("active",p==="cq");
+    document.getElementById("meals-us").classList.toggle("active",p==="us");
+  }
+  document.querySelectorAll("[data-place]").forEach(function(b){b.addEventListener("click",function(){setPlace(b.dataset.place);});});
+
+  try{
+    var sl=localStorage.getItem("dhp-lang"); if(sl) setLang(sl);
+    var sf=parseInt(localStorage.getItem("dhp-fs"),10); if(!isNaN(sf)&&sf>=0&&sf<sizes.length){idx=sf;applyFs();}
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
